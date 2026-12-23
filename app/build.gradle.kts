@@ -205,6 +205,8 @@ room {
 
 dependencies {
     implementation(project(":dexlib"))
+    "midletImplementation"(files("src/midlet/libs/KaL.jar"))
+
 
     // Android Jetpack
     implementation(libs.androidx.room.runtime)
