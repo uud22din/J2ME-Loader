@@ -35,9 +35,12 @@ jobs:
 
       - name: Extract KaL.jar metadata & resources
         run: |
-          mkdir -p /tmp/kal app/src/midlet/resources/MIDLET-META-INF
+          mkdir -p /tmp/kal app/src/midlet/resources/MIDLET-META-INF app/src/midlet/libs
           unzip -o app/src/main/assets/KaL.jar -d /tmp/kal
           cp /tmp/kal/META-INF/MANIFEST.MF app/src/midlet/resources/MIDLET-META-INF/MANIFEST.MF
+          cp app/src/main/assets/KaL.jar app/src/midlet/libs/KaL.jar
+          zip -d app/src/midlet/libs/KaL.jar "META-INF/*" || true
+          rm -rf app/src/midlet/java/com/example/porting app/src/midlet/resources/com/example/porting
           echo "=== ISI MANIFEST ==="
           cat app/src/midlet/resources/MIDLET-META-INF/MANIFEST.MF
 
