@@ -112,7 +112,7 @@ android {
             )
             val midletName = props.getValue("MIDlet-Name").trim()
             val apkName = midletName.replace(Regex("""[/\\:*?"<>|]"""), "").replace(" ", "_")
-            applicationId = "com.example.androidlet.${apkName.lowercase()}"
+            applicationId = "com.uud.kal"
             versionName = props.getValue("MIDlet-Version")
             resValue("string", "app_name", midletName)
             midletArchivesBaseName = apkName
