@@ -105,7 +105,7 @@ public class MidletThread extends HandlerThread implements Handler.Callback {
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			Process.killProcess(Process.myPid());
+			// Process.killProcess(Process.myPid());
 		}, "ForceDestroyTimer").start();
 		MicroActivity activity = ContextHolder.getActivity();
 		if (activity != null) {
